@@ -6,7 +6,7 @@ All times IST. Gate: **Mon 7 Dec, 11 PM**. QNX boots in a VM and a C program ins
 
 | # | Step | Status | Notes |
 |---|---|---|---|
-| 0 | Host DSP: cabin sim, SRP-PHAT, self-hearing check | PASS (Mon 7 Dec, ~5 AM) | `make demo`: driver ALLOW, radio DENY, Kabir (rear) DENY. `make test`: 7 pass |
+| 0 | Host DSP: cabin sim, SRP-PHAT, self-hearing check | PASS (Mon 7 Dec, 4:20 AM) | `make demo`: driver ALLOW, radio DENY, Kabir (rear) DENY. `make test`: 7 pass |
 | 0b | wavprobe.c reads the 4-ch demo WAV on the host (cc) | PASS | `channels=4 rate=16000 frames=48000` |
 | 1 | QNX licence + Software Center + QEMU quick start image | TODO (Amartya) | Steps below |
 | 2 | x86 Linux host with KVM (GCP, since the Mac is Apple Silicon) | TODO (Amartya) | Steps below |
