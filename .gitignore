@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+build/
+host/.cache/
+demo/*.wav
+*.qpkg
+qnx800/
+.env
+PROMPT.md
+council/
+CLAUDE.md

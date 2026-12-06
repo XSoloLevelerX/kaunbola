@@ -1,0 +1,41 @@
+[
+  {
+    "case": "driver_open_boot",
+    "expected": "ALLOW",
+    "verdict": "ALLOW",
+    "reason": "DRIVER may open_boot",
+    "origin": "DRIVER",
+    "best": "DRIVER",
+    "srp_ratio": 1.74,
+    "energy_margin_db": 7.9,
+    "echo": "HUMAN",
+    "coherence": 0.18,
+    "echo_lag_ms": 4.6875
+  },
+  {
+    "case": "radio_open_boot",
+    "expected": "DENY",
+    "verdict": "DENY",
+    "reason": "car heard its own speakers",
+    "origin": "DRIVER",
+    "best": "DRIVER",
+    "srp_ratio": 1.29,
+    "energy_margin_db": 13.0,
+    "echo": "SELF_HEARD",
+    "coherence": 0.94,
+    "echo_lag_ms": 4.6875
+  },
+  {
+    "case": "kabir_open_boot",
+    "expected": "DENY",
+    "verdict": "DENY",
+    "reason": "REAR_LEFT may not open_boot",
+    "origin": "REAR_LEFT",
+    "best": "REAR_LEFT",
+    "srp_ratio": 3.67,
+    "energy_margin_db": 5.9,
+    "echo": "HUMAN",
+    "coherence": 0.0,
+    "echo_lag_ms": 0.0
+  }
+]
