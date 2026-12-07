@@ -44,3 +44,18 @@ def test_wavprobe_reads_four_channels(tmp_path):
     out = subprocess.run([str(ROOT / "build/host/wavprobe"), str(wav)],
                          capture_output=True, text=True, check=True).stdout
     assert "channels=4" in out and "rate=16000" in out and "frames=1600" in out
+
+
+@pytest.mark.parametrize("case", list(make_demo.CASES))
+def test_c_origin_matches_python(case, tmp_path):
+    """The C DSP that runs on QNX must agree with the Python reference."""
+    mics, ref, r = make_demo.run_case(case, 20.0, seed=100 + list(make_demo.CASES).index(case))
+    m, f = tmp_path / "m.wav", tmp_path / "r.wav"
+    sim.write_wav(m, mics)
+    sim.write_wav(f, ref if ref is not None else np.zeros(len(mics)))
+    out = subprocess.run([str(ROOT / "build/host/origin"), str(m), str(f)],
+                         capture_output=True, text=True, check=True).stdout
+    got = dict(kv.split("=") for kv in out.split())
+    want_origin = "CABIN_SPK" if r["origin"].startswith("SPK_") else r["origin"]
+    assert got["origin"] == want_origin and got["echo"] == r["echo"], (out, r)
+    assert abs(float(got["coherence"]) - r["coherence"]) < 0.05

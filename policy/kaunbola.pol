@@ -1,0 +1,25 @@
+# KaunBola security policy fragment (QNX 8.0 secpol language).
+# Merge into a base policy made with secpolgenerate on the target, then
+# compile with secpolcompile and boot with it (see README "secpol").
+# Syntax follows the QNX 8.0 System Security Guide, "Customizing permissions
+# using a security policy". [Unverified on target until the Wed 9 Dec gate]
+
+type authority_t;
+type origin_t;
+type agent_t;
+type button_t;
+type dashboard_t;
+type vehsim_t;
+type actuator_t;
+
+class voiceauth {
+    assert_origin request_action confirm read_stats
+};
+
+# Only the origin process may say where a voice came from.
+allow origin_t authority_t:voiceauth { assert_origin };
+# The agent (LLM bridge) may only ask, holding an utterance id.
+allow agent_t authority_t:voiceauth { request_action };
+# Only the steering-wheel button may confirm a pending request.
+allow button_t authority_t:voiceauth { confirm };
+allow dashboard_t authority_t:voiceauth { read_stats };
