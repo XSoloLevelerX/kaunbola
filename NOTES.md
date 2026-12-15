@@ -128,3 +128,7 @@ If SSH as root is refused, check `/etc/ssh/sshd_config` on the target for `Permi
 - https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.target_images/topic/qsti_qemu/additional_specs.html
 - https://docs.cloud.google.com/compute/docs/instances/nested-virtualization/enabling
 - https://qnx.com/developers/docs/qsc/com.qnx.doc.qsc.user_guide/topic/commandline_qsc.html (headless QSC, if X forwarding is painful)
+
+## Gate log
+
+- Thu 10 Dec, 5:30 AM IST (progress audit): QNX audio gate (due Mon 7 Dec 11 PM) MISSED, no QNX target yet. Kill switch applied: DSP runs on host, QNX does authority only. Secpol gate (due Wed 9 Dec 6 PM) not tested; per-process uid/GID fallback stands until secpol is tried on first boot.

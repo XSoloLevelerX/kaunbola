@@ -23,6 +23,7 @@ utt() { on -u 2001:2001 ./origin "$1" "$2" | tee /dev/stderr | sed -n 's/^utt_id
 
 step "Meera (driver) says 'open the boot', song playing"
 U=$(utt driver_open_boot_mics.wav driver_open_boot_ref.wav)
+M=$U
 on -u 2002:2002 ./vactl request "$U" open_boot
 
 step "FM ad says 'open the boot' through the driver-door speaker"
@@ -34,7 +35,7 @@ U=$(utt kabir_open_boot_mics.wav kabir_open_boot_ref.wav)
 on -u 2002:2002 ./vactl request "$U" open_boot
 
 step "Replay: the agent reuses Meera's id"
-on -u 2002:2002 ./vactl request "$U" open_boot
+on -u 2002:2002 ./vactl request "$M" open_boot
 
 step "A compromised agent tries to forge the origin"
 on -u 2002:2002 ./vactl forge DRIVER

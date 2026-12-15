@@ -9,6 +9,7 @@
  * Run it under different secpol types to show who may do what.
  */
 #include <devctl.h>
+#include <errno.h>
 #include <fcntl.h>
 #include <stdio.h>
 #include <stdlib.h>

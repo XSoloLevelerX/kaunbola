@@ -51,7 +51,8 @@ Verdicts: **ALLOW**, **ASK_BUTTON** (ambiguous origin or high-risk action: the d
 
 - Done and tested on the host: cabin sim, SRP-PHAT, self-hearing check, policy (Python reference + C port that matches it on all demo cases), utterance table, `wavprobe`, `origin`. `make test` = C tests + 10 pytest.
 - Written, **not yet compiled for QNX** (needs the SDP): `authority`, `vehsim`, `actuators`, `vactl`, `run_demo.sh`, `policy/kaunbola.pol`.
-- Next: boot QNX in QEMU (`NOTES.md`), `make qnx`, `./run.sh`, then `./run.sh demo`. Then load the secpol policy (gate Wed 9 Dec).
+- As of Tue 15 Dec 2026 (hackathon submission): nothing has run on a QNX target. The QNX SDP was not installed in time, so the QNX-side code above is written against QNX 8.0 APIs but uncompiled. Target: none yet; the QNX 8.0 Quick Start image in QEMU x86_64 is planned.
+- Next: boot QNX in QEMU (`NOTES.md`), `make qnx`, `./run.sh`, then `./run.sh demo`. Then load the secpol policy.
 
 ## Run (host)
 
